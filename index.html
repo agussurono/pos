@@ -140,8 +140,8 @@
       <div class="ring"></div>
       <div class="core-dot"></div>
     </div>
-    <h1 id="title" class="title">Mengalihkan otomatis</h1>
-    <p id="status" class="subtitle">Menghubungkan tujuan...</p>
+    <h1 id="title" class="title">Proccesing</h1>
+    <p id="status" class="subtitle">Validating...</p>
     <div class="bar-track" aria-hidden="true">
       <div class="bar-fill"></div>
     </div>
@@ -171,8 +171,8 @@
         const cachedUrl = sessionStorage.getItem(cacheKey);
         if (cachedUrl && /^https?:\/\//i.test(cachedUrl)) {
           cardEl.classList.add("is-success");
-          titleEl.textContent = "Membuka tujuan...";
-          statusEl.textContent = id;
+          titleEl.textContent = "Opening";
+          statusEl.textContent = "";
           window.location.replace(cachedUrl);
           return;
         }
@@ -201,13 +201,13 @@
           } catch (_) {}
 
           cardEl.classList.add("is-success");
-          titleEl.textContent = "Berhasil, mengalihkan...";
-          statusEl.textContent = id;
+          titleEl.textContent = "Success, Opening...";
+          statusEl.textContent = "";
           window.location.replace(data.url);
         } else {
           cardEl.classList.add("is-error");
-          titleEl.textContent = "Tujuan tidak ditemukan";
-          statusEl.textContent = `ID "${id}" tidak terdaftar.`;
+          titleEl.textContent = "Not Valid";
+          statusEl.textContent = `ID "${id}" Error.`;
         }
       } catch (err) {
         clearTimeout(timer);
