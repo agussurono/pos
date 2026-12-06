@@ -171,7 +171,7 @@
         const cachedUrl = sessionStorage.getItem(cacheKey);
         if (cachedUrl && /^https?:\/\//i.test(cachedUrl)) {
           cardEl.classList.add("is-success");
-          titleEl.textContent = "Opening";
+          titleEl.textContent = "Proccesing...";
           statusEl.textContent = "";
           window.location.replace(cachedUrl);
           return;
@@ -201,7 +201,7 @@
           } catch (_) {}
 
           cardEl.classList.add("is-success");
-          titleEl.textContent = "Success, Opening...";
+          titleEl.textContent = "Proccesing...";
           statusEl.textContent = "";
           window.location.replace(data.url);
         } else {
@@ -212,8 +212,8 @@
       } catch (err) {
         clearTimeout(timer);
         cardEl.classList.add("is-error");
-        titleEl.textContent = err && err.name === "AbortError" ? "Waktu habis" : "Gagal memuat";
-        statusEl.textContent = "Periksa koneksi atau akses deployment Apps Script.";
+        titleEl.textContent = err && err.name === "AbortError" ? "TimeOut" : "Error";
+        statusEl.textContent = "Periksa koneksi atau akses";
       }
     })();
   </script>
