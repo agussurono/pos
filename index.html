@@ -166,18 +166,6 @@
         return;
       }
 
-      const cacheKey = `261211-redirect_cache_${id}`;
-      try {
-        const cachedUrl = sessionStorage.getItem(cacheKey);
-        if (cachedUrl && /^https?:\/\//i.test(cachedUrl)) {
-          cardEl.classList.add("is-success");
-          titleEl.textContent = "Proccesing...";
-          statusEl.textContent = "";
-          window.location.replace(cachedUrl);
-          return;
-        }
-      } catch (_) {}
-
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
@@ -196,10 +184,6 @@
         const data = await res.json();
 
         if (data && data.ok && data.url && /^https?:\/\//i.test(data.url)) {
-          try {
-            sessionStorage.setItem(cacheKey, data.url);
-          } catch (_) {}
-
           cardEl.classList.add("is-success");
           titleEl.textContent = "Proccesing...";
           statusEl.textContent = "";
